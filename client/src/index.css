@@ -1,0 +1,140 @@
+@import url('https://fonts.googleapis.com/css2?family=Forum&display=swap');
+
+:root {
+  --bg-page: #F1F7F5;
+  --bg-card-pink: #F2C9C7;
+  --bg-card-mint: #F1F7F5;
+  --bg-input: #5B6B68;
+  --text-primary: #4E5A58;
+  --text-light: #F1F7F5;
+  --border-color: #4E5A58;
+  --header-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+  
+  --font-family: 'Forum', serif;
+  --font-base: 22px;          /* ↑ было 20px */
+  --font-heading: 36px;       /* ↑ было 32px */
+  --font-subheading: 28px;    /* ↑ было 26px */
+  --font-input: 24px;         /* ↑ было 22px */
+  --letter-spacing: -0.03em;
+  
+  --radius-card: 30px;
+  --radius-input: 22px;
+  --header-height: 80px;
+  --input-height: 50px;
+  --button-height: 52px;
+  --container-width: 100%;    /* ← на всю ширину */
+  --container-padding: 48px;  /* ↑ отступы по бокам */
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow-x: hidden; }
+
+body {
+  font-family: var(--font-family);
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font-size: var(--font-base);
+  line-height: 1.6;
+  letter-spacing: var(--letter-spacing);
+}
+
+a { text-decoration: none; color: inherit; }
+button { cursor: pointer; border: none; font-family: inherit; background: none; }
+input { font-family: inherit; border: none; outline: none; }
+
+/* Хедер */
+.header {
+  position: fixed; top: 0; left: 0; right: 0;
+  height: var(--header-height);
+  background: var(--bg-card-pink);
+  box-shadow: var(--header-shadow);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 var(--container-padding);
+  z-index: 100;
+}
+.nav-link {
+  font-size: var(--font-subheading);
+  color: var(--text-primary);
+  margin: 0 16px;
+  cursor: pointer;
+}
+.nav-link.active, .nav-link:hover { text-decoration: underline; }
+.nav-link.light { color: var(--text-light); }
+
+/* Карточки */
+.card {
+  background: var(--bg-card-pink);
+  border-radius: var(--radius-card);
+  padding: 32px;
+  width: 100%;
+}
+
+/* Поля и кнопки */
+.input-field {
+  width: 100%;
+  max-width: 520px;
+  height: var(--input-height);
+  background: var(--bg-input);
+  border-radius: var(--radius-input);
+  padding: 0 24px;
+  color: var(--text-light);
+  font-size: var(--font-input);
+}
+.input-field::placeholder { color: var(--text-light); opacity: 0.85; }
+
+.btn-primary {
+  min-width: 160px;
+  height: var(--button-height);
+  background: var(--bg-input);
+  border-radius: var(--radius-input);
+  color: var(--text-light);
+  font-size: var(--font-subheading);
+  display: flex; align-items: center; justify-content: center;
+  transition: opacity 0.2s;
+}
+.btn-primary:hover { opacity: 0.9; }
+
+.btn-secondary {
+  background: var(--bg-card-pink);
+  color: var(--text-primary);
+  border-radius: var(--radius-input);
+  padding: 14px 28px;
+  font-size: var(--font-subheading);
+  border: 2px solid var(--border-color);
+}
+
+/* Модальное окно */
+.modal-overlay {
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 1000; padding: 20px;
+}
+.modal-content {
+  background: var(--bg-card-pink);
+  border-radius: var(--radius-card);
+  padding: 32px;
+  width: 100%; max-width: 720px;
+}
+
+/* Адаптив */
+@media (max-width: 1366px) {
+  :root {
+    --font-base: 20px;
+    --font-heading: 32px;
+    --font-subheading: 24px;
+    --container-padding: 32px;
+  }
+}
+@media (max-width: 768px) {
+  :root {
+    --font-base: 18px;
+    --font-heading: 28px;
+    --font-subheading: 22px;
+    --container-padding: 20px;
+    --header-height: 64px;
+  }
+  .header { padding: 0 16px; }
+  .nav-link { margin: 0 8px; font-size: 20px; }
+  .input-field { max-width: 100%; }
+}

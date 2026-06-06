@@ -1,0 +1,10 @@
+.layout { display: grid; grid-template-columns: 260px 1fr; min-height: 100vh; }
+.sidebar { background: var(--card-bg); padding: 24px 16px; border-right: 1px solid var(--border); display: flex; flex-direction: column; }
+.logo { margin-bottom: 30px; color: var(--primary); font-size: 1.4rem; }
+.sidebar nav { flex: 1; }
+.sidebar a { display: block; padding: 12px 16px; margin: 6px 0; border-radius: 8px; font-weight: 500; transition: 0.2s; }
+.sidebar a:hover, .sidebar a.active { background: #e0e7ff; color: var(--primary); }
+.user-block { margin-top: auto; padding-top: 16px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; font-size: 0.9rem; }
+.badge { background: #e2e8f0; padding: 2px 8px; border-radius: 12px; font-size: 0.75rem; font-weight: 600; }
+.main-content { padding: 32px; overflow-y: auto; }
+@media (max-width: 768px) { .layout { grid-template-columns: 1fr; } .sidebar { display: none; } .main-content { padding: 16px; } }
